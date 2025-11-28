@@ -1,0 +1,136 @@
+[
+  {
+    "id": 1,
+    "description": "Unverified or suspicious source domain",
+    "weight": -15,
+    "feature_key": "unverified_domain",
+    "condition": "domain in suspicious_domains"
+  },
+  {
+    "id": 2,
+    "description": "High spelling error rate in article text",
+    "weight": -10,
+    "feature_key": "spelling_error_rate",
+    "condition": "spelling_error_rate > 0.05"
+  },
+  {
+    "id": 3,
+    "description": "Lack of citations or references",
+    "weight": -8,
+    "feature_key": "citation_count",
+    "condition": "citation_count == 0"
+  },
+  {
+    "id": 4,
+    "description": "High frequency of emotional language",
+    "weight": -12,
+    "feature_key": "emotional_word_frequency",
+    "condition": "emotional_word_frequency > 0.03"
+  },
+  {
+    "id": 5,
+    "description": "High frequency of sensational words",
+    "weight": -10,
+    "feature_key": "sensational_word_frequency",
+    "condition": "sensational_word_frequency > 0.02"
+  },
+  {
+    "id": 6,
+    "description": "Low headline-body text overlap",
+    "weight": -8,
+    "feature_key": "headline_body_overlap",
+    "condition": "headline_body_overlap < 0.1"
+  },
+  {
+    "id": 7,
+    "description": "Image text does not match article content",
+    "weight": -10,
+    "feature_key": "image_text_match",
+    "condition": "image_text_match < 0.2"
+  },
+  {
+    "id": 8,
+    "description": "Missing author information",
+    "weight": -5,
+    "feature_key": "has_author",
+    "condition": "has_author == false"
+  },
+  {
+    "id": 9,
+    "description": "Suspicious image properties (low resolution or extreme aspect ratio)",
+    "weight": -7,
+    "feature_key": "suspicious_image_properties",
+    "condition": "suspicious_image_properties == true"
+  },
+  {
+    "id": 10,
+    "description": "Publication date far from claimed event date",
+    "weight": -12,
+    "feature_key": "date_discrepancy_days",
+    "condition": "date_discrepancy_days > 365"
+  },
+  {
+    "id": 11,
+    "description": "Low spelling error rate indicates quality writing",
+    "weight": 8,
+    "feature_key": "spelling_error_rate",
+    "condition": "spelling_error_rate < 0.02"
+  },
+  {
+    "id": 12,
+    "description": "Article contains citations and references",
+    "weight": 10,
+    "feature_key": "citation_count",
+    "condition": "citation_count > 2"
+  },
+  {
+    "id": 13,
+    "description": "Low frequency of emotional language",
+    "weight": 8,
+    "feature_key": "emotional_word_frequency",
+    "condition": "emotional_word_frequency < 0.01"
+  },
+  {
+    "id": 14,
+    "description": "Low frequency of sensational words",
+    "weight": 8,
+    "feature_key": "sensational_word_frequency",
+    "condition": "sensational_word_frequency < 0.005"
+  },
+  {
+    "id": 15,
+    "description": "Good headline-body text overlap",
+    "weight": 6,
+    "feature_key": "headline_body_overlap",
+    "condition": "headline_body_overlap > 0.3"
+  },
+  {
+    "id": 16,
+    "description": "Author information is present",
+    "weight": 5,
+    "feature_key": "has_author",
+    "condition": "has_author == true"
+  },
+  {
+    "id": 17,
+    "description": "Verified domain (not in suspicious list)",
+    "weight": 10,
+    "feature_key": "unverified_domain",
+    "condition": "unverified_domain == false"
+  },
+  {
+    "id": 18,
+    "description": "Image text matches article content well",
+    "weight": 7,
+    "feature_key": "image_text_match",
+    "condition": "image_text_match > 0.7"
+  },
+  {
+    "id": 19,
+    "description": "Publication date close to claimed event date",
+    "weight": 8,
+    "feature_key": "date_discrepancy_days",
+    "condition": "date_discrepancy_days < 30"
+  }
+]
+

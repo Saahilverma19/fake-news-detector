@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Fake News Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .score-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+        }
+        
+        .score-value {
+            font-size: 72px;
+            font-weight: bold;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .label {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .label-legitimate {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .label-uncertain {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .label-fake {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .article-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .article-info h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .info-item strong {
+            color: #333;
+        }
+        
+        .rules-section {
+            margin-top: 30px;
+        }
+        
+        .rules-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .rule-item {
+            background: #fff;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .rule-id {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .rule-weight {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .weight-negative {
+            background-color: #fee;
+            color: #c33;
+        }
+        
+        .rule-description {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .rule-explanation {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        .no-rules {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Analysis Results</h1>
+        
+        <div class="score-section">
+            <div style="font-size: 18px; color: #666; margin-bottom: 10px;">Credibility Score</div>
+            <div class="score-value">{{ results.score }}/100</div>
+            {% if 'legitimate' in results.label.lower() %}
+            <div class="label label-legitimate">
+            {% elif 'uncertain' in results.label.lower() %}
+            <div class="label label-uncertain">
+            {% else %}
+            <div class="label label-fake">
+            {% endif %}
+                {{ results.label.upper() }}
+            </div>
+        </div>
+        
+        <div class="article-info">
+            <h2>Article Information</h2>
+            {% if results.headline %}
+            <div class="info-item"><strong>Headline:</strong> {{ results.headline }}</div>
+            {% endif %}
+            {% if results.source_domain %}
+            <div class="info-item"><strong>Source:</strong> {{ results.source_domain }}</div>
+            {% endif %}
+            {% if results.author %}
+            <div class="info-item"><strong>Author:</strong> {{ results.author }}</div>
+            {% endif %}
+            <div class="info-item"><strong>Article Preview:</strong> {{ results.article_text }}</div>
+        </div>
+        
+        <div class="rules-section">
+            <h2>Triggered Rules ({{ results.triggered_rules|length }})</h2>
+            
+            {% if results.triggered_rules %}
+                {% for rule in results.triggered_rules %}
+                <div class="rule-item">
+                    <div class="rule-header">
+                        <span class="rule-id">Rule #{{ rule.id }}</span>
+                        <span class="rule-weight weight-negative">{{ rule.weight }} points</span>
+                    </div>
+                    <div class="rule-description">{{ rule.description }}</div>
+                    <div class="rule-explanation">{{ rule.explanation }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-rules">No rules were triggered. The article appears to meet basic credibility standards.</div>
+            {% endif %}
+        </div>
+        
+        <div class="text-center">
+            <a href="{{ url_for('index') }}" class="btn">Analyze Another Article</a>
+        </div>
+    </div>
+</body>
+</html>
+
